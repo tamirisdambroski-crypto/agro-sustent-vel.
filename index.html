@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* Cores e Variáveis */
+        :root {
+            --verde-escuro: #1b5e20;
+            --verde-principal: #2e7d32;
+            --verde-claro: #e8f5e9;
+            --azul-escuro: #0d47a1;
+            --azul-principal: #1565c0;
+            --azul-claro: #e3f2fd;
+            --texto-escuro: #212121;
+            --texto-claro: #757575;
+            --branco: #ffffff;
+            --cinza-fundo: #f5f7fa;
+        }
+
+        /* Reset e Configurações Gerais */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--texto-escuro);
+            background-color: var(--cinza-fundo);
+            line-height: 1.6;
+        }
+
+        /* Banner Principal (Hero) */
+        .hero {
+            background: linear-gradient(rgba(21, 101, 192, 0.6), rgba(46, 125, 50, 0.6)), 
+                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            color: var(--branco);
+            text-align: center;
+            padding: 8rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+            font-weight: 300;
+        }
+
+        /* Navegação */
+        nav {
+            background-color: var(--azul-escuro);
+            sticky: top;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--verde-principal);
+        }
+
+        /* Estrutura de Conteúdo */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Seções de Destaque (Lado a Lado / Grid) */
+        .grid-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            background: var(--branco);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .grid-section.reverse {
+            direction: rtl;
+        }
+
+        .grid-section.reverse .text-content {
+            direction: ltr;
+        }
+
+        .text-content h2 {
+            color: var(--azul-principal);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .text-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--verde-principal);
+            border-radius: 2px;
+        }
+
+        .text-content p {
+            margin-bottom: 1rem;
+            color: #424242;
+            text-align: justify;
+        }
+
+        .image-content img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        /* Cards de Pilares Técnicos */
+        .pilares-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--verde-escuro);
+            font-size: 2.2rem;
+        }
+
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background: var(--branco);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--verde-principal);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--azul-principal);
+            margin-bottom: 0.8rem;
+        }
+
+        /* Seção do Quiz Ampliado */
+        .quiz-section {
+            background: var(--branco);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 8px solid var(--verde-principal);
+        }
+
+        .quiz-container {
+            background-color: var(--verde-claro);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+        }
+
+        .question {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--verde-escuro);
+            font-size: 1.1rem;
+        }
+
+        .options {
+            margin-bottom: 2rem;
+        }
+
+        .options label {
+            display: block;
+            background: var(--branco);
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+            transition: all 0.2s ease;
+        }
+
+        .options label:hover {
+            background-color: var(--azul-claro);
+            border-color: var(--azul-principal);
+        }
+
+        .options input {
+            margin-right: 12px;
+        }
+
+        button {
+            background-color: var(--azul-principal);
+            color: var(--branco);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        button:hover {
+            background-color: var(--azul-escuro);
+        }
+
+        #resultado {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 1rem;
+            border-radius: 6px;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1a237e;
+            color: var(--branco);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsividade para celulares */
+        @media (max-width: 768px) {
+            .grid-section, .grid-section.reverse {
+                grid-template-columns: 1fr;
+                direction: ltr;
+            }
+            .grid-section.reverse .text-content {
+                direction: ltr;
+            }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .nav-container { flex-wrap: wrap; }
+            nav a { margin: 0.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>Agro Forte, Futuro Sustentável</h1>
+        <p>A união estratégica entre a alta produtividade do campo e a preservação rigorosa do meio ambiente.</p>
+    </div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#equilibrio">O Equilíbrio</a>
+            <a href="#pilares">Tecnologias Verdes</a>
+            <a href="#faep">Sistema FAEP</a>
+            <a href="#quiz">Desafio Quiz</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <section class="grid-section" id="equilibrio">
+            <div class="text-content">
+                <h2>O Grande Desafio da Produção</h2>
+                <p>Garantir a segurança alimentar para uma população global crescente exige eficiência. No entanto, o verdadeiro desenvolvimento só acontece quando caminham juntos o crescimento econômico e a conservação ecológica.</p>
+                <p>O conceito de <strong>Agro Forte e Sustentável</strong> quebra o antigo mito de que produzir desgasta a natureza. Hoje, o campo utiliza dados biométricos, análise climática e regeneração do solo para extrair o máximo potencial produtivo com o menor impacto possível nas florestas e mananciais.</p>
+            </div>
+            <div class="image-content">
+                <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad451?auto=format&fit=crop&w=600&q=80" alt="Plantação jovem sustentável com tecnologia de irrigação">
+            </div>
+        </section>
+
+        <h2 class="pilares-title" id="pilares">Práticas que Transformam o Campo</h2>
+        <div class="pilares-grid">
+            <div class="card">
+                <h3>Plantio Direto</h3>
+                <p>Cultivo sobre a palhada da colheita anterior, protegendo o solo contra erosões e mantendo a umidade e os nutrientes da terra de forma orgânica.</p>
+            </div>
+            <div class="card">
+                <h3>Agricultura de Precisão</h3>
+                <p>Uso de sensores, drones e mapeamento via satélite para aplicar insumos e água apenas nas quantidades e locais exatos onde a planta necessita.</p>
+            </div>
+            <div class="card">
+                <h3>Integração Lavoura-Pecuária-Floresta (ILPF)</h3>
+                <p>Estratégia que otimiza o uso da terra integrando diferentes sistemas produtivos em uma mesma área, gerando créditos de carbono e conforto térmico animal.</p>
+            </div>
+        </div>
+
+        <section class="grid-section reverse" id="faep">
+            <div class="text-content">
+                <h2>O Papel Estratégico da FAEP</h2>
+                <p>A <strong>Federação da Agricultura do Estado do Paraná (FAEP)</strong> é o escudo e o motor do produtor rural paranaense. Ela atua diretamente na defesa dos interesses da classe e fomenta o cumprimento das metas do Código Florestal Brasileiro.</p>
+                <p>Por meio do <strong>SENAR-PR</strong> (Serviço Nacional de Aprendizagem Rural), a federação leva capacitação técnica gratuita para os cantos mais distantes do estado. Produtores aprendem sobre o manejo correto de defensivos biológicos, gestão ambiental de propriedades rurais, uso de energia solar nas fazendas e a preservação de matas ciliares.</p>
+            </div>
+            <div class="image-content">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=80" alt="Produtores rurais em treinamento e cooperação técnica no campo">
+            </div>
+        </section>
+
+        <section class="quiz-section" id="quiz">
+            <h2>Quiz Interativo: Você é um Especialista no Agro Sustentável?</h2>
+            <p>Responda às questões técnicas abaixo e teste o seu nível de conhecimento sobre o futuro do nosso campo.</p>
+            
+            <div class="quiz-container">
+                <div id="quiz-content">
+                    
+                    <div class="question">1. O que caracteriza a técnica de Sistema de Plantio Direto (SPD)?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="errado"> Arar o solo profundamente quebrando toda a estrutura protetora.</label>
+                        <label><input type="radio" name="q1" value="correto"> Semear diretamente sobre os resíduos da colheita anterior, sem revirar a terra.</label>
+                        <label><input type="radio" name="q1" value="errado"> Cultivar plantas apenas utilizando soluções hidropônicas sem solo urbano.</label>
+                    </div>
+
+                    <div class="question">2. Qual entidade promove treinamentos técnicos e sustentáveis gratuitos para o homem do campo no Paraná?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="correto"> Sistema FAEP / SENAR-PR.</label>
+                        <label><input type="radio" name="q2" value="errado"> Ministério da Indústria Internacional Automotiva.</label>
+                        <label><input type="radio" name="q2" value="errado"> Associações estrangeiras de importação de softwares residenciais.</label>
+                    </div>
+
+                    <div class="question">3. O que significa a sigla ILPF dentro do contexto agroecológico?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="errado"> Indústria de Logística de Produtos Frios.</label>
+                        <label><input type="radio" name="q3" value="correto"> Integração Lavoura-Pecuária-Floresta.</label>
+                        <label><input type="radio" name="q3" value="errado"> Instalação de Lavatórios Públicos em Fazendas.</label>
+                    </div>
+
+                    <div class="question">4. Qual é o principal benefício do uso de drones e sensores (Agricultura de Precisão)?</div>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="correto"> Aplicar recursos como água e defensivos de forma cirúrgica e sem desperdícios.</label>
+                        <label><input type="radio" name="q4" value="errado"> Substituir completamente a necessidade de qualquer trabalhador humano.</label>
+                        <label><input type="radio" name="q4" value="errado"> Modificar o clima regional para evitar chuvas e geadas.</label>
+                    </div>
+                    
+                    <button onclick="calcularResultado()">Verificar Pontuação</button>
+                </div>
+                <div id="resultado"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p><strong>Agro Forte, Futuro Sustentável</strong></p>
+        <p>Inovação, Alimento na Mesa e Respeito à Biodiversidade.</p>
+        <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 1rem;">&copy; 2026 - Site Informativo de Base Tecnológica.</p>
+    </footer>
+
+    <script>
+        function calcularResultado() {
+            let acertos = 0;
+            const totalPerguntas = 4;
+
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+
+            // Validação de preenchimento completo
+            if (!q1 || !q2 || !q3 || !q4) {
+                const resultadoDiv = document.getElementById('resultado');
+                resultadoDiv.style.backgroundColor = "#ffebee";
+                resultadoDiv.style.color = "#c62828";
+                resultadoDiv.innerHTML = "⚠️ Atenção: Responda todas as 4 perguntas antes de enviar!";
+                return;
+            }
+
+            if (q1.value === "correto") acertos++;
+            if (q2.value === "correto") acertos++;
+            if (q3.value === "correto") acertos++;
+            if (q4.value === "correto") acertos++;
+
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (acertos === totalPerguntas) {
+                resultadoDiv.style.backgroundColor = "#e8f5e9";
+                resultadoDiv.style.color = "#2e7d32";
+                resultadoDiv.innerHTML = `🎉 Excelente! Você acertou ${acertos}/${totalPerguntas}. Você possui uma visão clara e moderna sobre a sustentabilidade no campo!`;
+            } else if (acertos >= 2) {
+                resultadoDiv.style.backgroundColor = "#e3f2fd";
+                resultadoDiv.style.color = "#1565c0";
+                resultadoDiv.innerHTML = `👍 Bom resultado! Você acertou ${acertos}/${totalPerguntas}. O agronegócio tecnológico e a FAEP têm muito a nos ensinar.`;
+            } else {
+                resultadoDiv.style.backgroundColor = "#fff3e0";
+                resultadoDiv.style.color = "#ef6c00";
+                resultadoDiv.innerHTML = `Refazer o teste pode ajudar! Você acertou ${acertos}/${totalPerguntas}. Releia as informações sobre o plantio direto e o papel da FAEP!`;
+            }
+            
+            // Rola suavemente até o resultado
+            resultadoDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
